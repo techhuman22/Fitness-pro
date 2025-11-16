@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FitTrack Pro — Insights & Summary</title>
+
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/insights.css">
+</head>
+<body>
+  <!-- Top nav (same as other dashboard pages) -->
+  <header class="dash-topnav" id="dashTopnav" role="banner">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h1 class="brand-title">FitTrack Pro</h1>
+      </div>
+
+      <nav class="primary" role="navigation" aria-label="Main menu">
+        <a href="wellness.html">Wellness Overview</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="meals.html">Meal Planner</a>
+        <a href="insights.html" class="active">Insights</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Removed login/signup -->
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-page">
+    <section class="dash-header">
+      <div class="dash-inner">
+        <div>
+          <h2>Insights & Summary</h2>
+          <p class="muted">Weekly overview. Bars labeled "estimated" show where session data was not available and a reasonable estimate was used.</p>
+        </div>
+
+        <div style="text-align:right">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn" id="refreshBtn" title="Refresh charts with latest data">🔄 Refresh</button>
+            <button class="btn primary" id="downloadBtn">Download Summary</button>
+            <button class="btn" id="resetBtn">Reset Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="insights-section">
+      <div class="insights-inner">
+
+        <div class="insight-block">
+          <div class="insight-head">
+            <h3>Weekly Activity — Active Minutes</h3>
+            <div class="muted small">Sum of durations from Activity Log (morning/afternoon/evening).</div>
+          </div>
+
+          <div id="activityChart" class="chart-row" aria-hidden="false"></div>
+        </div>
+
+        <div class="insight-block">
+          <div class="insight-head">
+            <h3>Weekly Calories — Consumed</h3>
+            <div class="muted small">Calories consumed per day (from Meal Planner). Estimated past values are shown where session data is missing.</div>
+          </div>
+
+          <div id="caloriesChart" class="chart-row"></div>
+        </div>
+
+        <div class="insight-footer card">
+          <div class="title">Notes</div>
+          <ul>
+            <li>Data is read from the session for: <code>ft_activities</code>, <code>ft_today_meals_v1</code>, and <code>ft_wellness</code>.</li>
+            <li>If past days lack stored entries, the page shows estimated values for visualization — these are clearly marked.</li>
+            <li>To get accurate weekly history, include a `date` field (ISO string) for each activity: e.g. <code>"date":"2025-11-10"</code>, and persist daily meal lists keyed by date.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="js/insights.js"></script>
+</body>
+</html>

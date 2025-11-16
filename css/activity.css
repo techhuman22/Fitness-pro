@@ -1,0 +1,104 @@
+/* Activity Page */
+
+.filters-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.filters{
+  display:flex;
+  gap:10px;
+}
+
+.filter-btn{
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.03);
+  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color:#eaf2f3;
+}
+.filter-btn:hover{
+  background:rgba(255,255,255,0.08);
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(255,255,255,0.1);
+}
+.filter-btn.active{
+  background:linear-gradient(180deg, var(--accent), #059669);
+  color:#04201a;
+  box-shadow:0 8px 20px rgba(16,185,129,0.2);
+  border:none;
+}
+
+.activity-list{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.activity-card{
+  padding:18px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.03);
+  box-shadow:0 8px 28px rgba(2,8,10,0.45);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.activity-title{
+  font-size:1.1rem;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.activity-meta{
+  color:var(--muted);
+  font-size:0.9rem;
+}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:200;
+}
+.modal{
+  background:#07141a;
+  padding:24px;
+  border-radius:12px;
+  width:360px;
+  max-width:90%;
+  box-shadow:0 10px 40px rgba(0,0,0,0.55);
+}
+.modal input, .modal select{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.08);
+  color:#eaf2f3;
+  margin-bottom:12px;
+}
+.modal h3{
+  margin-bottom:12px;
+  font-size:1.3rem;
+  font-weight:800;
+}
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+/* Calorie preview */
+.calorie-preview{
+  margin-bottom:12px;
+  font-size:0.9rem;
+}

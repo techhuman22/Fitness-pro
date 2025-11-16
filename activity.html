@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FitTrack Pro — Activity Log</title>
+
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/activity.css">
+</head>
+
+<body>
+
+<!-- Top Navigation -->
+<header class="dash-topnav" id="dashTopnav" role="banner">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="logo"></span>
+      <h1 class="brand-title">FitTrack Pro</h1>
+    </div>
+
+    <nav class="primary">
+      <a href="wellness.html">Wellness Overview</a>
+      <a href="activity.html" class="active">Activity Log</a>
+      <a href="meals.html">Meal Planner</a>
+      <a href="insights.html">Insights</a>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Removed login/signup -->
+    </div>
+  </div>
+</header>
+
+<main class="dash-page">
+
+  <!-- Header -->
+  <section class="dash-header">
+    <div class="dash-inner">
+      <div>
+        <h2>Activity Log</h2>
+        <p class="muted">View your activities, filter them, and add new ones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters + Add Button -->
+  <section class="filters-row">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="morning">Morning</button>
+      <button class="filter-btn" data-filter="afternoon">Afternoon</button>
+      <button class="filter-btn" data-filter="evening">Evening</button>
+    </div>
+
+    <button id="addActivityBtn" class="btn primary">Add Activity</button>
+  </section>
+
+  <!-- Activity List -->
+  <section class="activity-list" id="activityList">
+    <!-- JS will inject cards here -->
+  </section>
+
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3>Add Activity</h3>
+
+    <label>Activity Name</label>
+    <input id="actName" type="text" placeholder="Running, Cycling, Gym..." />
+
+    <label>Duration (minutes)</label>
+    <input id="actDuration" type="number" min="1" />
+
+    <label>Time of Day</label>
+    <select id="actTime">
+      <option value="">Select</option>
+      <option value="morning">Morning</option>
+      <option value="afternoon">Afternoon</option>
+      <option value="evening">Evening</option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="btn primary" id="saveActivityBtn">Save</button>
+      <button class="btn" id="cancelModalBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/activity.js"></script>
+
+</body>
+</html>

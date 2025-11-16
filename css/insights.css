@@ -1,0 +1,115 @@
+/* Insights — stylish gradient bars (option B) */
+
+.insights-section{ padding: 22px 18px 64px; }
+.insights-inner{ max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+
+/* Insight block */
+.insight-block{ display:flex; flex-direction:column; gap:12px; }
+.insight-head h3{ font-size:1.2rem; margin-bottom:4px; font-weight:800; }
+.chart-row{
+  display:flex;
+  align-items:flex-end;
+  gap:12px;
+  padding:18px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 16px 40px rgba(6,22,25,0.6);
+  min-height:180px;
+  overflow:auto;
+}
+
+/* single bar container */
+.bar{
+  width:46px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  position:relative;
+}
+.bar .label{
+  font-size:0.9rem;
+  color:var(--muted);
+  text-align:center;
+  white-space:nowrap;
+}
+
+/* the vertical bar itself */
+.bar .col{
+  width:100%;
+  border-radius:10px 10px 6px 6px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  position:relative;
+  box-shadow: 0 8px 20px rgba(14,165,164,0.08);
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), box-shadow 420ms;
+}
+
+/* gradient fill inside col */
+.bar .fill{
+  width:100%;
+  border-radius:10px 10px 6px 6px;
+  display:block;
+  transition: height 600ms cubic-bezier(.2,.9,.2,1);
+  position:relative;
+}
+
+/* value chip on top of bar */
+.bar .val{
+  position:absolute;
+  top:-28px;
+  font-size:0.86rem;
+  font-weight:800;
+  background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  padding:6px 8px;
+  border-radius:8px;
+  color:#fff;
+  box-shadow: 0 8px 20px rgba(2,8,10,0.44);
+}
+
+/* estimated mark */
+.bar.estimated .val::after{
+  content: " • est";
+  font-weight:700;
+  font-size:0.78rem;
+  opacity:0.9;
+  margin-left:6px;
+  color: #ffd166;
+}
+
+/* gradient choices for activity and calories */
+.chart-row.activity .bar .fill{ background: linear-gradient(180deg,#60a5fa,#3b82f6); box-shadow: 0 8px 30px rgba(59,130,246,0.14); }
+.chart-row.calories .bar .fill{ background: linear-gradient(180deg,#fb7185,#f97316); box-shadow: 0 8px 30px rgba(249,115,22,0.14); }
+
+/* day label at bottom */
+.bar .day{
+  margin-top:8px;
+  font-size:0.85rem;
+  color:var(--muted);
+}
+
+/* hover highlight */
+.bar:hover .col{ transform:translateY(-6px); box-shadow: 0 20px 40px rgba(2,8,10,0.6); }
+.bar:hover .val{ transform: translateY(-6px); }
+
+/* legend row */
+.legend{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-top:8px;
+}
+.legend .swatch{ width:22px; height:14px; border-radius:6px; display:inline-block; }
+
+/* footer card */
+.insight-footer{ margin-top:12px; padding:14px; border-radius:12px; }
+
+/* responsive */
+@media (max-width:920px){
+  .chart-row{ min-height:140px; gap:8px; padding:12px; overflow-x:auto; }
+  .bar{ width:40px; gap:6px; }
+  .bar .val{ display:none; } /* keep simple on small screens */
+  .bar .label{ font-size:0.85rem; }
+}

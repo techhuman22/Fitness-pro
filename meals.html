@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FitTrack Pro — Meal Planner</title>
+
+  <!-- shared styles -->
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- page styles -->
+  <link rel="stylesheet" href="css/meals.css">
+</head>
+<body>
+  <!-- Top nav (same as other dashboard pages) -->
+  <header class="dash-topnav" id="dashTopnav" role="banner">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h1 class="brand-title">FitTrack Pro</h1>
+      </div>
+
+      <nav class="primary" role="navigation" aria-label="Main menu">
+        <a href="wellness.html">Wellness Overview</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="meals.html" class="active">Meal Planner</a>
+        <a href="insights.html">Insights</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Removed login/signup -->
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-page" id="mainPage">
+    <section class="dash-header">
+      <div class="dash-inner">
+        <div>
+          <h2>Meal Planner</h2>
+          <p class="muted">Preloaded Indian foods + custom items. Add meals to today's list and see total calories and category-wise breakdown in real time.</p>
+        </div>
+
+        <div id="plannerMeta" class="muted small">All changes are stored in session for this tab.</div>
+      </div>
+    </section>
+
+    <section class="dash-grid">
+
+      <!-- left column: food selector + today's meals -->
+      <div class="left-col">
+
+        <!-- selector: category and search -->
+        <div class="card">
+          <div class="title">Add Food — Select category</div>
+
+          <div class="controls-row" style="margin-top:10px;">
+            <select id="categorySelect" aria-label="Food category">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snacks">Snacks</option>
+              <option value="milk">Milk & Dairy</option>
+              <option value="fruits">Fruits</option>
+              <option value="eggs">Eggs & Protein</option>
+            </select>
+
+            <input id="searchFood" type="search" placeholder="Search food..." style="flex:1;" />
+            <button type="button" class="btn-search" id="searchBtn">Search</button>
+          </div>
+
+          <div id="foodList" class="food-list" aria-live="polite" style="margin-top:14px;">
+            <!-- JS populates available foods here -->
+          </div>
+        </div>
+
+        <!-- Today's meals summary -->
+        <div class="card">
+          <div class="title">Today's Meals</div>
+
+          <div id="todayMeals" class="today-meals" style="margin-top:10px;">
+            <!-- JS inserts meal rows -->
+          </div>
+
+          <div class="summary-grid" style="margin-top:14px;">
+            <div>Total (kcal)</div><div id="totalKcal">0</div>
+
+            <div>Breakfast</div><div id="tot-breakfast">0</div>
+            <div>Lunch</div><div id="tot-lunch">0</div>
+            <div>Dinner</div><div id="tot-dinner">0</div>
+            <div>Snacks</div><div id="tot-snacks">0</div>
+            <div>Milk & Dairy</div><div id="tot-milk">0</div>
+            <div>Fruits</div><div id="tot-fruits">0</div>
+            <div>Eggs & Protein</div><div id="tot-eggs">0</div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:8px;">
+            <button class="btn primary" id="saveMealsBtn">Save (session)</button>
+            <button class="btn" id="resetMealsBtn">Reset</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- right column: quick add custom + info -->
+      <aside class="right-col">
+
+        <div class="card">
+          <div class="title">Add Custom Food</div>
+          <div style="margin-top:8px;">
+            <label for="customName" class="small muted">Name</label>
+            <input id="customName" type="text" placeholder="e.g., Besan chilla" />
+
+            <label for="customKcal" class="small muted">Calories per serving (kcal)</label>
+            <input id="customKcal" type="number" min="1" />
+
+            <label for="customServ" class="small muted">Serving description</label>
+            <input id="customServ" type="text" placeholder="1 piece / 100 g / 1 cup" />
+
+            <label for="customCategory" class="small muted">Category</label>
+            <select id="customCategory">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snacks">Snacks</option>
+              <option value="milk">Milk & Dairy</option>
+              <option value="fruits">Fruits</option>
+              <option value="eggs">Eggs & Protein</option>
+            </select>
+
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button type="button" class="btn-add-custom" id="addCustomBtn">Add Custom Food</button>
+              <button type="button" class="btn" id="clearCustomBtn">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="title">Tips</div>
+          <div class="muted small" style="margin-top:8px;">
+            Choose an item, set servings, then click Add. Custom items let you add one-off foods. Values are approximate and intended for demo.
+          </div>
+        </div>
+
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- small template for screen readers -->
+  <template id="foodRowTpl">
+    <div class="food-row">
+      <div class="food-meta">
+        <div class="food-name"></div>
+        <div class="food-serv small muted"></div>
+      </div>
+      <div class="food-actions">
+        <input type="number" class="servingsInput" min="0.25" step="0.25" value="1" aria-label="Servings" />
+        <div class="kcal small muted">0 kcal</div>
+        <button class="btn small addFoodBtn">Add</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/meals.js"></script>
+</body>
+</html>

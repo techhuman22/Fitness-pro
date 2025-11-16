@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FitTrack Pro — Wellness Overview</title>
+
+  <!-- Keep landing styles separate; dashboard uses its own CSS -->
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <!-- Top nav (sticky) -->
+  <header class="dash-topnav" id="dashTopnav" role="banner" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <h1 class="brand-title">FitTrack Pro</h1>
+      </div>
+
+      <nav class="primary" role="navigation" aria-label="Main menu">
+        <a href="wellness.html" class="active">Wellness Overview</a>
+        <a href="activity.html">Activity Log</a>
+        <a href="meals.html">Meal Planner</a>
+        <a href="insights.html">Insights</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Removed login/signup -->
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-page" id="dashMain">
+    <section class="dash-header">
+      <div class="dash-inner">
+        <div>
+          <h2>Daily Wellness Overview</h2>
+          <p class="muted">Track steps, calories, hydration — all values are client-side and editable for demo.</p>
+        </div>
+
+        <div class="clock-wrap">
+          <div id="liveClock" class="dash-clock" aria-live="polite">--:--:--</div>
+          <div class="muted" id="todayDate"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dash-grid">
+      <div class="left-col">
+
+        <!-- Metrics grid -->
+        <div class="metrics-grid">
+
+          <!-- Steps -->
+          <article class="card steps-card" aria-labelledby="stepsTitle">
+            <div class="card-head">
+              <div>
+                <div class="title" id="stepsTitle">Steps</div>
+                <div class="muted small">Today</div>
+              </div>
+              <div class="goal-badge">Goal <strong id="stepsGoalNum">10000</strong></div>
+            </div>
+
+            <div class="card-body">
+              <div class="steps-visual">
+                <div class="steps-circle" aria-hidden="true">
+                  <svg width="160" height="160" viewBox="0 0 120 120" role="img" aria-hidden="true">
+                    <circle class="bg" cx="60" cy="60" r="50"></circle>
+                    <circle class="fg" cx="60" cy="60" r="50"></circle>
+                  </svg>
+                  <div class="steps-value">
+                    <div class="num" id="stepsNum">0</div>
+                    <div class="label">steps</div>
+                  </div>
+                </div>
+
+                <div class="steps-meta">
+                  <div class="stat"><span id="stepsPercent">0%</span> of goal</div>
+                  <div class="muted">Active minutes: <strong id="activeMinutes">0</strong></div>
+                  <div class="muted">Distance: <strong id="distanceKm">0.0 km</strong></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Calories -->
+          <article class="card calories-card" aria-labelledby="calTitle">
+            <div class="title" id="calTitle">Calories</div>
+            <div class="muted small">Consumed vs Goal</div>
+
+            <div class="cal-body">
+              <div class="cal-top">
+                <div class="cal-now" id="calorieNow">0 kcal</div>
+                <div class="muted">Goal: <strong id="calorieGoal">2000</strong> kcal</div>
+              </div>
+
+              <div class="cal-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="cal-fill" id="calFill"></div>
+              </div>
+
+              <div class="cal-foot muted">
+                <span id="calPercent">0%</span> consumed
+              </div>
+            </div>
+          </article>
+
+          <!-- Water -->
+          <article class="card water-card" aria-labelledby="waterTitle">
+            <div class="title" id="waterTitle">Water Intake</div>
+            <div class="muted small">Hydration</div>
+
+            <div class="water-body">
+              <div class="bottle" aria-hidden="true">
+                <div class="water" id="bottleFill">0%</div>
+              </div>
+
+              <div class="water-meta">
+                <div class="now" id="waterNow">0 ml</div>
+                <div class="muted">Goal: <strong id="waterGoal">2000</strong> ml</div>
+                <div class="muted"><span id="waterPercent">0%</span> of goal</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Summary / Notes -->
+        <div class="card notes-card">
+          <div class="title">Summary</div>
+          <div class="muted">This dashboard is fully client-side. Values are saved in sessionStorage when simulated using the controls panel.</div>
+
+          <div class="summary-grid">
+            <div>Steps</div><div id="summarySteps">0</div>
+            <div>Calories</div><div id="summaryCal">0 kcal</div>
+            <div>Water</div><div id="summaryWater">0 ml</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right column: controls -->
+      <aside class="right-col">
+        <div class="card controls">
+          <div class="title">Simulation Controls</div>
+
+          <label for="inputSteps">Steps</label>
+          <input id="inputSteps" type="number" min="0" step="100" />
+
+          <label for="inputCalories">Calories (kcal)</label>
+          <input id="inputCalories" type="number" min="0" step="50" />
+
+          <label for="inputWater">Water (ml)</label>
+          <input id="inputWater" type="number" min="0" step="50" />
+
+          <div class="controls-row">
+            <button class="btn primary" id="applyBtn">Apply</button>
+            <button class="btn" id="saveBtn">Save (session)</button>
+            <button class="btn" id="resetBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="card quick-links">
+          <div class="title">Quick Links</div>
+          <nav class="quick-nav">
+            <a href="activity.html" class="link">Open Activity Log</a>
+            <a href="meals.html" class="link">Open Meal Planner</a>
+            <a href="insights.html" class="link">Open Insights</a>
+          </nav>
+        </div>
+
+        <div class="card tips">
+          <div class="title">Tips</div>
+          <div class="muted small">Use the controls to simulate updates. Click "Save (session)" to persist to sessionStorage for this tab.</div>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
