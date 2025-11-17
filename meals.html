@@ -39,7 +39,7 @@
       <div class="dash-inner">
         <div>
           <h2>Meal Planner</h2>
-          <p class="muted">Preloaded Indian foods + custom items. Add meals to today's list and see total calories and category-wise breakdown in real time.</p>
+          <p class="muted">Custom foods only. Add meals to today's list and see total calories and category-wise breakdown in real time.</p>
         </div>
 
         <div id="plannerMeta" class="muted small">All changes are stored in session for this tab.</div>
@@ -51,27 +51,19 @@
       <!-- left column: food selector + today's meals -->
       <div class="left-col">
 
-        <!-- selector: category and search -->
+        <!-- selector (custom-only message) -->
         <div class="card">
-          <div class="title">Add Food — Select category</div>
+          <div class="title">Add Food — Custom Only</div>
 
-          <div class="controls-row" style="margin-top:10px;">
-            <select id="categorySelect" aria-label="Food category">
-              <option value="breakfast">Breakfast</option>
-              <option value="lunch">Lunch</option>
-              <option value="dinner">Dinner</option>
-              <option value="snacks">Snacks</option>
-              <option value="milk">Milk & Dairy</option>
-              <option value="fruits">Fruits</option>
-              <option value="eggs">Eggs & Protein</option>
-            </select>
-
-            <input id="searchFood" type="search" placeholder="Search food..." style="flex:1;" />
-            <button type="button" class="btn-search" id="searchBtn">Search</button>
+          <div style="margin-top:10px;">
+            <div class="muted small">To keep the planner simple, preloaded food options are removed. Use the "Add Custom Food" form to enter any item.</div>
+            <div style="margin-top:12px;">
+              <button id="goCustomBtn" class="btn primary">Go to Add Custom Food</button>
+            </div>
           </div>
 
           <div id="foodList" class="food-list" aria-live="polite" style="margin-top:14px;">
-            <!-- JS populates available foods here -->
+            <!-- Only custom additions are supported -->
           </div>
         </div>
 
