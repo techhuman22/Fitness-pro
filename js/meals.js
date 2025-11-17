@@ -7,98 +7,7 @@
  * - Persists today's meals to sessionStorage
  */
 
-const PRELOADED_FOODS = {
-  breakfast: [
-    { name: "Poha", kcal: 180, serving: "1 cup" },
-    { name: "Upma", kcal: 220, serving: "1 cup" },
-    { name: "Idli", kcal: 160, serving: "2 pcs" },
-    { name: "Dosa", kcal: 180, serving: "1 medium" },
-    { name: "Paratha (plain)", kcal: 260, serving: "1 medium" },
-    { name: "Aloo Paratha", kcal: 300, serving: "1 medium" },
-    { name: "Sprouts Salad", kcal: 140, serving: "1 bowl" },
-    { name: "Oat Porridge", kcal: 200, serving: "1 cup" },
-    { name: "Chilla", kcal: 180, serving: "2 pcs" },
-    { name: "Tea + 2 biscuits", kcal: 140, serving: "1 cup + 2 biscuits" }
-  ],
-
-  lunch: [
-    { name: "Chapati", kcal: 200, serving: "2 pcs" },
-    { name: "Rice (boiled)", kcal: 210, serving: "1 cup" },
-    { name: "Dal", kcal: 180, serving: "1 cup" },
-    { name: "Paneer Curry", kcal: 280, serving: "1 cup" },
-    { name: "Mix Vegetable", kcal: 180, serving: "1 cup" },
-    { name: "Chicken Curry", kcal: 300, serving: "1 cup" },
-    { name: "Fish Curry", kcal: 260, serving: "1 cup" },
-    { name: "Rajma", kcal: 270, serving: "1 cup" },
-    { name: "Chole", kcal: 280, serving: "1 cup" },
-    { name: "Curd", kcal: 90, serving: "1 cup" }
-  ],
-
-  dinner: [
-    { name: "Chapati", kcal: 200, serving: "2 pcs" },
-    { name: "Khichdi", kcal: 210, serving: "1 cup" },
-    { name: "Dal", kcal: 180, serving: "1 cup" },
-    { name: "Paneer Bhurji", kcal: 290, serving: "1 cup" },
-    { name: "Omelette (2 eggs)", kcal: 180, serving: "2 eggs" },
-    { name: "Grilled Chicken", kcal: 280, serving: "100 g" },
-    { name: "Vegetable Soup", kcal: 120, serving: "1 bowl" },
-    { name: "Salad", kcal: 80, serving: "1 bowl" },
-    { name: "Daliya", kcal: 220, serving: "1 cup" },
-    { name: "Egg Curry", kcal: 230, serving: "2 eggs" }
-  ],
-
-  snacks: [
-    { name: "Banana Chips (50g)", kcal: 270, serving: "50 g" },
-    { name: "Sandwich (veg)", kcal: 250, serving: "1 medium" },
-    { name: "Samosa", kcal: 250, serving: "1 pc" },
-    { name: "Bhel Puri", kcal: 180, serving: "1 plate" },
-    { name: "Peanut Chikki", kcal: 120, serving: "1 bar" },
-    { name: "Chakli (3 pcs)", kcal: 150, serving: "3 pcs" },
-    { name: "Popcorn (1 cup)", kcal: 60, serving: "1 cup" },
-    { name: "Biscuits (3 pcs)", kcal: 100, serving: "3 pcs" },
-    { name: "Kachori", kcal: 220, serving: "1 pc" },
-    { name: "Cold Coffee (200ml)", kcal: 180, serving: "200 ml" }
-  ],
-
-  milk: [
-    { name: "Milk (full)", kcal: 120, serving: "1 glass (200 ml)" },
-    { name: "Buttermilk", kcal: 80, serving: "1 glass" },
-    { name: "Paneer (100 g)", kcal: 260, serving: "100 g" },
-    { name: "Cheese slice", kcal: 80, serving: "1 slice" },
-    { name: "Curd", kcal: 90, serving: "1 cup" },
-    { name: "Lassi (sweet)", kcal: 260, serving: "200 ml" },
-    { name: "Milkshake", kcal: 250, serving: "200 ml" },
-    { name: "Tea (with milk)", kcal: 60, serving: "1 cup" },
-    { name: "Coffee (with milk)", kcal: 80, serving: "1 cup" },
-    { name: "Ghee (1 tsp)", kcal: 45, serving: "1 tsp" }
-  ],
-
-  fruits: [
-    { name: "Banana", kcal: 105, serving: "1 piece" },
-    { name: "Apple", kcal: 95, serving: "1 medium" },
-    { name: "Orange", kcal: 62, serving: "1 medium" },
-    { name: "Mango (100g)", kcal: 60, serving: "100 g" },
-    { name: "Grapes", kcal: 104, serving: "1 cup" },
-    { name: "Guava", kcal: 68, serving: "1 piece" },
-    { name: "Watermelon", kcal: 46, serving: "1 cup" },
-    { name: "Papaya", kcal: 55, serving: "1 cup" },
-    { name: "Pomegranate (1/2 cup)", kcal: 72, serving: "1/2 cup" },
-    { name: "Dates (2 pcs)", kcal: 48, serving: "2 pcs" }
-  ],
-
-  eggs: [
-    { name: "Boiled Eggs (2)", kcal: 140, serving: "2 eggs" },
-    { name: "Omelette (2 eggs)", kcal: 180, serving: "2 eggs" },
-    { name: "Scrambled Eggs (2)", kcal: 190, serving: "2 eggs" },
-    { name: "Egg Curry (2 eggs)", kcal: 230, serving: "2 eggs" },
-    { name: "Chicken Breast (100 g)", kcal: 165, serving: "100 g" },
-    { name: "Grilled Chicken (100 g)", kcal: 280, serving: "100 g" },
-    { name: "Fish Fry (1 pc)", kcal: 220, serving: "1 pc" },
-    { name: "Paneer Tikka (100 g)", kcal: 250, serving: "100 g" },
-    { name: "Soya Chunks (50 g)", kcal: 150, serving: "50 g" },
-    { name: "Lentils Mix (1 cup)", kcal: 190, serving: "1 cup" }
-  ]
-};
+const PRELOADED_FOODS = {}; // Preloaded lists removed — custom-only planner
 
 // session key
 const SKEY = 'ft_today_meals_v1';
@@ -134,6 +43,14 @@ const customCategory = document.getElementById('customCategory');
 const addCustomBtn = document.getElementById('addCustomBtn');
 const clearCustomBtn = document.getElementById('clearCustomBtn');
 
+const goCustomBtn = document.getElementById('goCustomBtn');
+
+if(goCustomBtn){
+  goCustomBtn.addEventListener('click', () => {
+    if(customName) customName.focus();
+  });
+}
+
 const foodRowTpl = document.getElementById('foodRowTpl');
 
 // utilities
@@ -142,64 +59,18 @@ function fmt(n){ return Math.round(n); }
 
 /* Render available foods for chosen category and search term */
 function renderFoodList(){
-  const cat = categorySelect.value;
-  const q = (searchFood.value || '').trim().toLowerCase();
-  const arr = (PRELOADED_FOODS[cat] || []).filter(it => it.name.toLowerCase().includes(q));
-  foodList.innerHTML = '';
+  // Preloaded foods removed — show simple instructions and a button to jump to custom form
+  foodList.innerHTML = `
+    <div class="muted small">No preloaded food selections. Use the custom food form to add items.</div>
+    <div style="margin-top:10px;"><button id="foodAddCustomBtn" class="btn">Add Custom Food</button></div>
+  `;
 
-  if(arr.length === 0){
-    foodList.innerHTML = `<div class="small muted">No items</div>`;
-    return;
+  const btn = document.getElementById('foodAddCustomBtn');
+  if(btn){
+    btn.addEventListener('click', () => {
+      if(customName) customName.focus();
+    });
   }
-
-  arr.forEach(item => {
-    const node = foodRowTpl.content.cloneNode(true);
-    const el = node.querySelector('.food-row');
-    el.querySelector('.food-name').textContent = item.name;
-    el.querySelector('.food-serv').textContent = `${item.serving} • ${item.kcal} kcal/serving`;
-    const servingsInput = el.querySelector('.servingsInput');
-    servingsInput.value = 1;
-    const kcalEl = el.querySelector('.kcal');
-    kcalEl.textContent = `${item.kcal} kcal`;
-    const addBtn = el.querySelector('.addFoodBtn');
-
-    // update kcal when servings changes
-    servingsInput.addEventListener('input', () => {
-      const s = Number(servingsInput.value) || 0;
-      kcalEl.textContent = `${fmt(item.kcal * s)} kcal`;
-    });
-
-    // add to today's meals
-    addBtn.addEventListener('click', () => {
-      const servings = Number(servingsInput.value) || 0;
-      if(servings <= 0){
-        alert('Servings must be > 0');
-        return;
-      }
-      const now = new Date();
-      const todayDate = now.toISOString().slice(0, 10); // YYYY-MM-DD format
-      const timestamp = now.toISOString(); // Full timestamp for precise tracking
-      const meal = {
-        id: id(),
-        name: item.name,
-        kcalPerServing: item.kcal,
-        servingText: item.serving,
-        servings: servings,
-        category: categorySelect.value,
-        totalKcal: item.kcal * servings,
-        date: todayDate, // Date for graph connectivity (YYYY-MM-DD)
-        timestamp: timestamp // Full timestamp for time tracking
-      };
-      todayMeals.unshift(meal);
-      persistMeals();
-      renderTodayMeals();
-      
-      // Trigger event for insights page to refresh (if open)
-      window.dispatchEvent(new CustomEvent('ftDataUpdated'));
-    });
-
-    foodList.appendChild(node);
-  });
 }
 
 /* Render today's meals list and totals */
@@ -272,12 +143,16 @@ function init(){
 }
 
 /* event wiring */
-categorySelect.addEventListener('change', renderFoodList);
-searchFood.addEventListener('input', () => {
-  // debounce quick search
-  if(window._meals_search_timer) clearTimeout(window._meals_search_timer);
-  window._meals_search_timer = setTimeout(renderFoodList, 180);
-});
+if(categorySelect){
+  categorySelect.addEventListener('change', renderFoodList);
+}
+if(searchFood){
+  searchFood.addEventListener('input', () => {
+    // debounce quick search (no-op here since preloaded list removed)
+    if(window._meals_search_timer) clearTimeout(window._meals_search_timer);
+    window._meals_search_timer = setTimeout(renderFoodList, 180);
+  });
+}
 
 // Search button
 const searchBtn = document.getElementById('searchBtn');
@@ -286,11 +161,13 @@ if(searchBtn){
     renderFoodList();
   });
   // Also trigger on Enter key in search input
-  searchFood.addEventListener('keypress', (e) => {
-    if(e.key === 'Enter'){
-      renderFoodList();
-    }
-  });
+  if(searchFood){
+    searchFood.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter'){
+        renderFoodList();
+      }
+    });
+  }
 }
 
 // save & reset
@@ -349,16 +226,13 @@ addCustomBtn.addEventListener('click', () => {
   // Trigger event for insights page to refresh (if open)
   window.dispatchEvent(new CustomEvent('ftDataUpdated'));
 
-  // Add to preloaded list (so it shows in the list immediately)
-  PRELOADED_FOODS[cat].unshift({ name, kcal, serving: serv });
-
   // clear inputs
   customName.value = '';
   customKcal.value = '';
   customServ.value = '';
 
-  // refresh view to show custom item
-  categorySelect.value = cat;
+  // refresh view to show custom item (focus or re-render)
+  if(categorySelect) categorySelect.value = cat;
   renderFoodList();
   
   // Show success message
